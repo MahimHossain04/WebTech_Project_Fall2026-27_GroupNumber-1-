@@ -1,0 +1,150 @@
+<?php
+$fullname = "";
+$email = "";
+$studentid = "";
+$department = "";
+$phone = "";
+$location = "";
+$username = "";
+$password = "";
+$confirm_password="";
+
+$fullnameerror = "";
+$emailerror = "";
+$studentiderror = "";
+$departmenterror = "";
+$phoneerror = "";
+$locationerror = "";
+$usernameerror = "";
+$passworderror = "";
+$confirm_passworderror = "";
+
+function validateFullName($fullname)
+{
+    if($fullname == "")
+        {
+            return "Full Name Is Required";
+        }
+    return "";
+}
+function validateEmail($email)
+{
+    if($email == "")
+        {
+            return "Email Is Required";
+        }
+    if(!filter_var($email, FILTER_VALIDATE_EMAIL))
+        {
+            return "Enter a Valid Email Address";
+        }
+    return "";
+}
+function validateStudentID($studentid)
+{
+    if($studentid == "")
+        {
+            return "Student ID Is Required";
+        }
+    return "";
+}
+function validateDepartment($department)
+{
+    if($department == "")
+        {
+            return "Department Is Required";
+        }
+    return "";
+
+}
+function validatePhone($phone)
+{
+    $pattern = '/^(?:\+?88)?01[3-9]\d{8}$/';
+    if($phone == "")
+        {
+            return "Phone Number Is Required";
+        }
+    if(!preg_match($pattern, $phone))
+        {
+            return "Enter a Valid Phone Number";
+        }
+    return "";
+}
+function validateLocation($location)
+{
+    if($location == "")
+        {
+            return "Location Is Required";
+        }
+    return "";
+}
+function validateUsername($username)
+{
+    if($username == "")
+        {
+            return "Username Is Required";
+        }
+    if(strlen($username)<= 5)
+        {
+            return "Username Must be at least 5 characters";
+        }
+    return "";
+}
+function validatePassword($password)
+{
+    if($password == "")
+        {
+            return "Password Is Required";
+        }
+    if(strlen($password) < 8)
+        {
+            return "Password Must be at least 8 characters";
+        }
+    // Requires: 8+ chars, 1 uppercase, 1 lowercase, 1 number, 1 special char (Bangladesh@123)
+    if(!preg_match("/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/",$password))
+        {
+            return "Please follow the rules";
+        }
+    return "";
+}
+function validateConfirmPassword($password, $confirm_password)
+{
+    if($confirm_password == "")
+        {
+            return "Confirm Password Is Required";
+        }
+    if($password !== $confirm_password)
+        {
+            return "Passwords do not match";
+        }
+    return "";
+}
+
+if($_SERVER["REQUEST_METHOD"] == "POST")
+{
+    $fullname = trim($_POST["fullname"] ?? "");
+    $email = trim($_POST["email"] ?? "");
+    $studentid = trim($_POST["studentid"] ?? "");
+    $department = trim($_POST["department"] ?? "");
+    $phone = trim($_POST["phone"] ?? "");
+    $location = trim($_POST["location"] ?? "");
+    $username = trim($_POST["username"] ?? "");
+    $password = $_POST["password"] ?? "";
+    $confirm_password = $_POST["confirm_password"] ?? "";
+
+    $fullnameerror = validateFullName($fullname);
+    $emailerror = validateEmail($email);
+    $studentiderror = validateStudentID($studentid);
+    $departmenterror = validateDepartment($department);
+    $phoneerror = validatePhone($phone);
+    $locationerror = validateLocation($location);
+    $usernameerror = validateUsername($username);
+    $passworderror = validatePassword($password);
+    $confirm_passworderror = validateConfirmPassword($password, $confirm_password);
+
+    if($fullnameerror == "" && $emailerror == "" && $studentiderror == "" && $departmenterror == "" && $phoneerror == "" && $locationerror == "" && $usernameerror == "" && $passworderror == "" && $confirm_passworderror == "")
+    {
+        header("Location: StudentLogin.php");
+        exit();
+    }
+}
+?>

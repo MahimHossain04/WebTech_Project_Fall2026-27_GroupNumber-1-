@@ -1,3 +1,7 @@
+<?php
+include "../../Controller/StudentRegisterController.php";
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,7 +9,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../design/Student.css">
     <title>Student Registration - PabeKothay</title>
-    <script src="../js/student-validation.js"></script>
 </head>
 <body>
     <header class="header">
@@ -23,61 +26,61 @@
 
         <div class="form-card">
             <h2>Student Registration</h2>
-            <form onsubmit="return connect_data1()">
+            <form method ="post" action="">
                 <table class="form-table">
                     <tr>
                         <td>
-                            <label for="fullname">Full Name</label>
-                            <input type="text" id="fullname" name="fullname">
-                            <span id="name-error" class="error"></span>
+                            <label for="fullname">Name</label>
+                            <input type="text" id="fullname" name="fullname" value="<?php echo $fullname ?>">
+                            <span class="error"> <?php echo $fullnameerror ?> </span>
                         </td>
                         <td>
                             <label for="email">University Email</label>
-                            <input type="email" id="email" name="email">
-                            <span id="email-error" class="error"></span>
+                            <input type="email" id="email" name="email" value="<?php echo $email ?>">
+                            <span class="error"> <?php echo $emailerror ?> </span>
                         </td>
                     </tr>
                     <tr>
                         <td>
                             <label for="studentid">Student ID</label>
-                            <input type="text" id="studentid" name="studentid">
-                            <span id="id-error" class="error"></span>
+                            <input type="text" id="studentid" name="studentid" value="<?php echo $studentid ?>">
+                            <span class="error"> <?php echo $studentiderror ?> </span>
                         </td>
                         <td>
                             <label for="department">Department</label>
-                            <input type="text" id="department" name="department">
-                            <span id="dept-error" class="error"></span>
+                            <input type="text" id="department" name="department" value="<?php echo $department ?>">
+                            <span class="error"> <?php echo $departmenterror ?> </span>
                         </td>
                     </tr>
                     <tr>
                         <td>
                             <label for="phone">Phone Number</label>
-                            <input type="tel" id="phone" name="phone">
-                            <span id="phone-error" class="error"></span>
+                            <input type="tel" id="phone" name="phone" value="<?php echo $phone ?>">
+                            <span class="error"> <?php echo $phoneerror ?> </span>
                         </td>
                         <td>
                             <label for="location">Location</label>
-                            <input type="text" id="location" name="location">
-                            <span id="location-error" class="error"></span>
+                            <input type="text" id="location" name="location" value="<?php echo $location ?>">
+                            <span class="error"> <?php echo $locationerror ?> </span>
                         </td>
                     </tr>
                     <tr>
                         <td>
                             <label for="username">Username</label>
-                            <input type="text" id="username" name="username" >
-                            <span id="username-error" class="error"></span>
+                            <input type="text" id="username" name="username" value="<?php echo $username ?>">
+                            <span class="error"> <?php echo $usernameerror ?> </span>
                         </td>
                         <td>
                             <label for="password">Password</label>
-                            <input type="password" id="password" name="password">
-                            <span id="password-error" class="error"></span>
+                            <input type="password" id="password" name="password" value="<?php echo $password ?>">
+                            <span class="error"> <?php echo $passworderror ?> </span>
                         </td>
                     </tr>
                     <tr>
                         <td>
                             <label for="confirm_password">Confirm Password</label>
-                            <input type="password" id="confirm_password" name="confirm_password">
-                            <span id="confirm-password-error" class="error"></span>
+                            <input type="password" id="confirm_password" name="confirm_password" value="<?php echo $confirm_password ?>">
+                            <span class="error"> <?php echo $confirm_passworderror ?> </span>
                         </td>
                     </tr>
                 </table>
@@ -85,7 +88,7 @@
                 <div class="form-actions">
                     <button type="submit" class="btn-primary">Create Account</button>
                     <span class="action-links">
-                        <a href="StudentLogin.html">Already registered? Log in</a> 
+                        <a href="StudentLogin.php">Already registered? Log in</a> 
                     </span>
                 </div>
             </form>
