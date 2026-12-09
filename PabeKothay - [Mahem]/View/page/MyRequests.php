@@ -19,9 +19,9 @@
     <div>
         <nav>
             <ul>
-                <li><a href="Marketplace.html">Marketplace & Item Details</a></li>
-                <li><a href="MyRequests.html" class="active">Cart, Buy/Exchange</a></li>
-                <li><a href="MyListings.html">My Posts & Profile</a></li>
+                <li><a href="Marketplace.php">Marketplace & Item Details</a></li>
+                <li><a href="MyRequests.php" class="active">Cart, Buy/Exchange</a></li>
+                <li><a href="MyListings.php">My Posts & Profile</a></li>
             </ul>
         </nav>
 

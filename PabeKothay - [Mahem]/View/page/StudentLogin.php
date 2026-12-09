@@ -1,10 +1,12 @@
+<?php 
+include "../../Controller/StudentLoginController.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../design/Student.css">
-    <script src="../js/student-validation.js"></script>
     <title>Student Login - PabeKothay</title>
 </head>
 <body>
@@ -17,17 +19,17 @@
             <h1>Student Login</h1>
             <p>Sign in to the Student portal to access marketplace and selling tools.</p>
         </div>
-    <form onsubmit="return connect_data()">
+    <form method ="post" action=""">
         <table>
             <tr>
-                <td><label for="suname">Username:</label></td>
-                <td><input type="text" id="suname" name="suname">
-                <p id="uname-error" class="error"></p></td>
+                <td><label for="username">Username:</label></td>
+                <td><input type="text" id="username" name="username" value="<?php echo $username ?>">
+                <p class="error"><?php echo $usernameerror ?></p></td>
             </tr>
             <tr>
-                <td><label for="spass">Password:</label></td>
-                <td><input type="password" id="spass" name="spass">
-                <p id="pass-error" class="error"></p></td>
+                <td><label for="password">Password:</label></td>
+                <td><input type="password" id="password" name="password" value="<?php echo $password ?>">
+                <p class="error"><?php echo $passworderror ?></p></td>
             </tr>
         </table>
         <br>
@@ -35,7 +37,7 @@
                     <button type="submit" class="btn-primary">Log In</button>
                     <span class="action-links">
                         <a href="#">Forgot password?</a> 
-                        <a href="../page/StudentRegister.html">Create account</a>
+                        <a href="../page/StudentRegister.php">Create account</a>
                     </span>
         </div>
     </form>
