@@ -8,6 +8,7 @@ $location = "";
 $username = "";
 $password = "";
 $confirm_password="";
+$Gender = "";
 
 $fullnameerror = "";
 $emailerror = "";
@@ -18,6 +19,11 @@ $locationerror = "";
 $usernameerror = "";
 $passworderror = "";
 $confirm_passworderror = "";
+
+$GenderError = "";
+$GenderFemaleChecked = "";
+$GenderMaleChecked = "";
+$GenderOtherChecked = "";
 
 function validateFullName($fullname)
 {
@@ -119,6 +125,18 @@ function validateConfirmPassword($password, $confirm_password)
     return "";
 }
 
+function validateGender($Gender)
+{
+    if (empty($Gender)) {
+        return "Gender Is Required";
+    }
+
+    if ($Gender !== "Female" && $Gender !== "Male" && $Gender !== "Other") {
+        return "Please select a valid Gender";
+    }
+    return "";
+}
+
 if($_SERVER["REQUEST_METHOD"] == "POST")
 {
     $fullname = trim($_POST["fullname"] ?? "");
@@ -130,6 +148,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
     $username = trim($_POST["username"] ?? "");
     $password = $_POST["password"] ?? "";
     $confirm_password = $_POST["confirm_password"] ?? "";
+    $Gender = trim($_POST["Gender"] ?? "");
 
     $fullnameerror = validateFullName($fullname);
     $emailerror = validateEmail($email);
@@ -140,11 +159,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
     $usernameerror = validateUsername($username);
     $passworderror = validatePassword($password);
     $confirm_passworderror = validateConfirmPassword($password, $confirm_password);
+    $GenderError = validateGender($Gender);
 
-    if($fullnameerror == "" && $emailerror == "" && $studentiderror == "" && $departmenterror == "" && $phoneerror == "" && $locationerror == "" && $usernameerror == "" && $passworderror == "" && $confirm_passworderror == "")
+    if($fullnameerror == "" && $emailerror == "" && $studentiderror == "" && $departmenterror == "" && $phoneerror == "" && $locationerror == "" && $usernameerror == "" && $passworderror == "" && $confirm_passworderror == "" && $GenderError == "")
     {
         header("Location: StudentLogin.php");
         exit();
     }
-}
+}   
 ?>

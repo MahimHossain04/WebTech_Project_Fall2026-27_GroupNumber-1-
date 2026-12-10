@@ -82,6 +82,13 @@ include "../../Controller/StudentRegisterController.php";
                             <input type="password" id="confirm_password" name="confirm_password" value="<?php echo $confirm_password ?>">
                             <span class="error"> <?php echo $confirm_passworderror ?> </span>
                         </td>
+                        <td>
+                            <label for="Gender">Gender</label>
+                        <input type="radio" id="genderFemale" name="Gender" value="Female" <?php echo $GenderFemaleChecked; ?>> Female
+                        <input type="radio" id="genderMale" name="Gender" value="Male"<?php echo $GenderMaleChecked; ?>> Male
+                        <input type="radio" id="genderOther" name="Gender" value="Other"<?php echo $GenderOtherChecked; ?>> Other
+                        <span class="error"><?php echo $GenderError; ?></span>
+                        </td>
                     </tr>
                 </table>
 
