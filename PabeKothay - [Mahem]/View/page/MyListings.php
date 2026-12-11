@@ -13,7 +13,7 @@
             <img src="../image/pabekothay logo 1.jpeg" alt="PabeKothay Logo">
             <strong>PabeKothay</strong>
         </div>
-        <span><a href="#" id="sp1">Student Portal</a></span>
+        <span><a href="StudentDetails.php" id="sp1">Student Portal</a></span>
     </header>
 
     <div>
