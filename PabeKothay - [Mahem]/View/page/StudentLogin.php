@@ -49,5 +49,6 @@ include "../../Controller/StudentLoginController.php";
     <footer>
         <p>&copy; 2026 PabeKothay. All rights reserved.</p>
     </footer>
+    <script src="../js/CheckUser.js"> </script>
 </body>
 </html>

@@ -48,7 +48,7 @@ class Database{
 
     public function loginUser($username, $password)
     {
-        $sql = "SELECT id, name, username, password FROM users WHERE username = ?";
+        $sql = "SELECT id, name, username, password FROM user WHERE username = ?";
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("s", $username);
         $stmt->execute();
