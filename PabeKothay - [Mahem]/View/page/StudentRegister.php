@@ -67,7 +67,7 @@ include "../../Controller/StudentRegisterController.php";
                     <tr>
                         <td>
                             <label for="username">Username</label>
-                            <input type="text" id="username" name="username" value="<?php echo $username ?>">
+                            <input type="text" id="username" name="username" value="<?php echo $username ?>" oninput="CheckUser()">
                             <span id="userresponse" class="error"> <?php echo $usernameerror ?> </span>
                         </td>
                         <td>

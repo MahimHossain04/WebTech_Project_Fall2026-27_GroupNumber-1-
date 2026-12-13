@@ -53,6 +53,8 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
                 else{
                     setcookie("remember_user", "", time() - 86400 * 3, "/");
                 }
+                header("Location: Marketplace.php");
+                exit();
             }
             else{
                 $Message = "Login Not Okay";
