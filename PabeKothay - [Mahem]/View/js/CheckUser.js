@@ -15,6 +15,6 @@ function CheckUser()
             
     }
     xhttp.open("POST", "../../Controller/StudentRegisterController.php", true);
-    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlenconded");
+    xhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
     xhttp.send("checkUser=1&username="+encodeURIComponent(username));
 }
