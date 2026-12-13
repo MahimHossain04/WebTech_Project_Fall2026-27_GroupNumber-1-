@@ -140,12 +140,12 @@ function validateGender($Gender)
 
 if(isset($_POST["checkUser"]))
     {
-        $UserName = trim($_POST["username"] ?? "");
-        $UserNameError = validateUserName($userName);
+        $username = trim($_POST["username"] ?? "");
+        $usernameerror = validateUserName($username);
         if($usernameerror=="")
             {
                 $db = new Database();
-                if($db->userExist($userName, "")) 
+                if($db->userExist($username, "")) 
                     {
                         $usernameerror = "User Name Already Exist";
                     }
