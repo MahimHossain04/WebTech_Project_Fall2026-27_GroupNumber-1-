@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__."/../Model/db.php";
 $fullname = "";
 $email = "";
 $studentid = "";
@@ -137,6 +138,22 @@ function validateGender($Gender)
     return "";
 }
 
+if(isset($_POST["checkUser"]))
+    {
+        $UserName = trim($_POST["username"] ?? "");
+        $UserNameError = validateUserName($userName);
+        if($usernameerror=="")
+            {
+                $db = new Database();
+                if($db->userExist($userName, "")) 
+                    {
+                        $usernameerror = "User Name Already Exist";
+                    }
+            }
+        echo $usernameerror == "" ? "<span class='success'> User Name Available </span>": $usernameerror;
+        exit();
+        
+    }
 if($_SERVER["REQUEST_METHOD"] == "POST")
 {
     $fullname = trim($_POST["fullname"] ?? "");
@@ -163,8 +180,23 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
 
     if($fullnameerror == "" && $emailerror == "" && $studentiderror == "" && $departmenterror == "" && $phoneerror == "" && $locationerror == "" && $usernameerror == "" && $passworderror == "" && $confirm_passworderror == "" && $GenderError == "")
     {
-        header("Location: StudentLogin.php");
-        exit();
+        $db = new Database();
+        if($db->userExist($username, ""))
+        {
+            $UserNameError = "User Name Already Exist";
+        }
+        else if($db->userExist("", $email))
+        {
+            $EmailError = "Email Already Exist";
+        }
+        else if($db->createUser($fullname, $email, $studentid, $department, $phone, $location, $username, $password, $Gender))
+        {
+            header("Location: StudentLogin.php");
+            exit();
+        }
+        else{
+            $UserNameError = "Registration Failed";
+        }
     }
 }   
 ?>

@@ -1,0 +1,67 @@
+<?php 
+class Database{
+    private $host = "localhost";
+    private $user = "root";
+    private $pass = "";
+    private $dbname = "student";
+    private $conn;
+
+    public function __construct()
+    {
+        $this->conn = new mysqli($this->host, $this->user, $this->pass, $this->dbname);
+        if($this->conn->connect_error)
+            {
+                die("Database Conncection failed". $this->conn->connect_error);
+            }
+        $this->conn->set_charset("utf8mb4");    
+    }
+
+    public function __destruct()
+    {
+        if($this->conn)
+            {
+                $this->conn->close();
+            }
+    }
+
+    public function userExist($username, $email)
+    {
+        $sql = "SELECT id FROM student_user WHERE username = ? OR email = ?";
+        $stmt= $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $username, $email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows()>0;
+        $stmt->close();
+        return $exist;
+    }
+    public function createUser($fullname, $email, $studentid, $department, $phone, $location, $username, $password, $Gender)
+    {
+        $hashpassword = password_hash($password, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO user (name, email, student_id, department, phone, location, username, password, gender) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sssssssss", $fullname, $email, $studentid, $department, $phone, $location, $username, $hashpassword, $Gender);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success; 
+    }
+
+    public function loginUser($username, $password)
+    {
+        $sql = "SELECT id, name, username, password FROM users WHERE username = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        if($user && password_verify($password, $user["password"]))
+            {
+                return $user;
+            }
+        return null;
+
+    }
+
+
+}
+?>

@@ -31,7 +31,11 @@ include "../../Controller/StudentLoginController.php";
                 <td><input type="password" id="password" name="password" value="<?php echo $password ?>">
                 <p class="error"><?php echo $passworderror ?></p></td>
             </tr>
+            <tr>
+                <td><input type="checkbox" name ="remember" id="remember" <?php if($Remember) echo "Checked"?>> Remember Me</td>
+            </tr>
         </table>
+        <p> <?php echo $Message ?> </p>
         <br>
         <div class="form-actions">
                     <button type="submit" class="btn-primary">Log In</button>
