@@ -99,12 +99,12 @@ include "../../Controller/StudentRegisterController.php";
                     </span>
                 </div>
             </form>
+            <script src="../js/CheckUser.js"> </script>
         </div>
     </main>
 
     <footer>
         <p>&copy; 2026 PabeKothay. All rights reserved.</p>
     </footer>
-    <script src="../js/CheckUser.js"> </script>
 </body>
 </html>

@@ -9,7 +9,7 @@ $Message = "";
 $Remember= false;
 if(isset($_COOKIE["remember_user"]))
     {
-        $UserName = $_COOKIE["remember_user"];
+        $username = $_COOKIE["remember_user"];
         $Remember = true;
     }
 function validateUsername($username) {

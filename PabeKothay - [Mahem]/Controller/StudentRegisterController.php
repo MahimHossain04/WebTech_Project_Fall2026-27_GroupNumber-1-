@@ -183,11 +183,11 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
         $db = new Database();
         if($db->userExist($username, ""))
         {
-            $UserNameError = "User Name Already Exist";
+            $usernameerror = "User Name Already Exist";
         }
         else if($db->userExist("", $email))
         {
-            $EmailError = "Email Already Exist";
+            $emailerror = "Email Already Exist";
         }
         else if($db->createUser($fullname, $email, $studentid, $department, $phone, $location, $username, $password, $Gender))
         {
@@ -195,7 +195,7 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
             exit();
         }
         else{
-            $UserNameError = "Registration Failed";
+            $usernameerror = "Registration Failed";
         }
     }
 }   

@@ -19,7 +19,7 @@ include "../../Controller/StudentLoginController.php";
             <h1>Student Login</h1>
             <p>Sign in to the Student portal to access marketplace and selling tools.</p>
         </div>
-    <form method ="post" action=""">
+    <form method ="post" action="">
         <table>
             <tr>
                 <td><label for="username">Username:</label></td>
@@ -49,6 +49,5 @@ include "../../Controller/StudentLoginController.php";
     <footer>
         <p>&copy; 2026 PabeKothay. All rights reserved.</p>
     </footer>
-    <script src="../js/CheckUser.js"> </script>
 </body>
 </html>
