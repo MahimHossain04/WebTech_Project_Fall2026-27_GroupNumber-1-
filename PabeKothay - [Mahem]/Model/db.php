@@ -26,7 +26,7 @@ class Database{
 
     public function userExist($username, $email)
     {
-        $sql = "SELECT id FROM student_user WHERE username = ? OR email = ?";
+        $sql = "SELECT id FROM user WHERE username = ? OR email = ?";
         $stmt= $this->conn->prepare($sql);
         $stmt->bind_param("ss", $username, $email);
         $stmt->execute();
