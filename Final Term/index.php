@@ -53,8 +53,8 @@
                     <h2>Customer Support Officer</h2>
                     <p>Resolve complaints and review posts.</p>
                     <div class="accountButtons">
-                        <a class="button filledButton" href="./PabeKothay - Mahim/Page/Registration_Staff.php">Register</a>
-                        <a class="button emptyButton" href="./PabeKothay - Mahim/Page/Login_Staff.php">Login</a>
+                        <a class="button filledButton" href="./View/Registration_Staff.php">Register</a>
+                        <a class="button emptyButton" href="./View/Login_Staff.php">Login</a>
                     </div>
                 </div>
         </div>
