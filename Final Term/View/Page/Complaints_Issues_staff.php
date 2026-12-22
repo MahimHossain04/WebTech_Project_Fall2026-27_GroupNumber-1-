@@ -9,7 +9,7 @@
 </head>
 <body class="dashboardPage">
     <header class="topBar">
-        <a class="brand" href="../../index.html">
+        <a class="brand" href="Landing.php">
             <img class="brandLogo" src="../icons/pabekothay_icon_only.svg" alt="">
             <p class="brandName">PabeKothay</p>
         </a>

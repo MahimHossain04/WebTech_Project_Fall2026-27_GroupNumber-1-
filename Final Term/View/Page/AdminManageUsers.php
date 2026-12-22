@@ -9,8 +9,8 @@
     </head>
     <body id="users">
         <div class="hdr">
-            <img src="pabekothay logo 1.jpeg" id="logo">
-            <h2>PabeKothay</h2>
+            <a href="Landing.php" aria-label="PabeKothay home"><img src="pabekothay logo 1.jpeg" id="logo"></a>
+            <a href="Landing.php"><h2>PabeKothay </h2></a>
             <p class="tag">Find what you need, share what you have</p>
             <p class="port">Admin Portal</p>
         </div>

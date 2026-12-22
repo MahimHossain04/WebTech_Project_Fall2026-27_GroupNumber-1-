@@ -11,7 +11,7 @@ include "../../Controller/MarketplaceManagementStaff_Controller.php";
 </head>
 <body class="dashboardPage marketplacePage">
     <header class="topBar">
-        <a class="brand" href="../../index.html">
+        <a class="brand" href="Landing.php">
             <img class="brandLogo" src="../icons/pabekothay_icon_only.svg" alt="">
             <p class="brandName">PabeKothay</p>
         </a>

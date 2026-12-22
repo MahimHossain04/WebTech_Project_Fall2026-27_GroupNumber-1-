@@ -10,8 +10,8 @@
 <body class="page">
     <div class="pageContainer" id="accountPage">
         <header class="topBar" id="topBar">
-            <a class="brand" href="index.php">
-                <img class="brandLogo" src="PabeKothay - Mahim/icons/pabekothay_icon_only.svg" alt="PabeKothay icon">
+            <a class="brand" href="Landing.php">
+                <img class="brandLogo" src="../icons/pabekothay_icon_only.svg" alt="PabeKothay icon">
                 <p class="brandName">PabeKothay</p>
             </a>
         </header>
@@ -26,8 +26,8 @@
                     <h2>Admin</h2>
                     <p>Manage marketplace operations.</p>
                     <div class="accountButtons">
-                        <a class="button filledButton" href="Pabekothay - Fabliha/Page/AdminReg.html">Register</a>
-                        <a class="button emptyButton" href="Pabekothay - Fabliha/Page/AdminLogin.html">Login</a>
+                        <a class="button filledButton" href="AdminReg.php">Register</a>
+                        <a class="button emptyButton" href="AdminLogin.php">Login</a>
                     </div>
                 </div>
 
@@ -35,8 +35,8 @@
                     <h2>Student</h2>
                     <p>Buy and sell using one account.</p>
                     <div class="accountButtons">
-                        <a class="button filledButton" href="PabeKothay - [Mahem]/page/StudentRegister.html">Register</a>
-                        <a class="button emptyButton" href="PabeKothay - [Mahem]/page/StudentLogin.html">Login</a>
+                        <a class="button filledButton" href="StudentReg.php">Register</a>
+                        <a class="button emptyButton" href="StudentLogin.php">Login</a>
                     </div>
                 </div>
 

@@ -21,6 +21,10 @@ body {
     border: 1px solid #D5E5DF;
 }
 
+.hdr a {
+    text-decoration: none;
+}
+
 #logo {
     position: absolute;
     top: 13px;
