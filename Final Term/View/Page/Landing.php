@@ -35,7 +35,7 @@
                     <h2>Student</h2>
                     <p>Buy and sell using one account.</p>
                     <div class="accountButtons">
-                        <a class="button filledButton" href="StudentReg.php">Register</a>
+                        <a class="button filledButton" href="StudentRegister.php">Register</a>
                         <a class="button emptyButton" href="StudentLogin.php">Login</a>
                     </div>
                 </div>
@@ -44,8 +44,8 @@
                     <h2>Delivery Man</h2>
                     <p>Handle assigned deliveries.</p>
                     <div class="accountButtons">
-                        <a class="button filledButton" href="PabeKothay- Rikti Ahmed/Page/Registration_Delivery.html">Register</a>
-                        <a class="button emptyButton" href="PabeKothay- Rikti Ahmed/Page/Login_Delivery.html">Login</a>
+                        <a class="button filledButton" href="Registration_Delivery.php">Register</a>
+                        <a class="button emptyButton" href="Login_Delivery.php">Login</a>
                     </div>
                 </div>
 
