@@ -524,5 +524,75 @@ class Database
         return $updated;
     }
 
+    //Maheem
+    public function studentUserExist($username, $email)
+    {
+        $sql = "SELECT id FROM user WHERE username = ? OR email = ?";
+        $stmt= $this->conn->prepare($sql);
+        $stmt->bind_param("ss", $username, $email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exist = $stmt->num_rows()>0;
+        $stmt->close();
+        return $exist;
+    }
+    public function studentCreateUser($fullname, $email, $studentid, $department, $phone, $location, $username, $password, $Gender)
+    {
+        $hashpassword = password_hash($password, PASSWORD_DEFAULT);
+        $sql = "INSERT INTO user (name, email, student_id, department, phone, location, username, password, gender) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sssssssss", $fullname, $email, $studentid, $department, $phone, $location, $username, $hashpassword, $Gender);
+        $success = $stmt->execute();
+        $stmt->close();
+        return $success;
+    }
+
+    public function studentLoginUser($username, $password)
+    {
+        $sql = "SELECT id, name, username, password FROM user WHERE username = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $user = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        if($user && password_verify($password, $user["password"]))
+            {
+                return $user;
+            }
+        return null;
+
+    }
+    public function studentGetUserById($id)
+    {
+    $sql = "SELECT id, name, email, student_id, department, phone,location, username, gender FROM user WHERE id = ?";
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("s", $id);
+    $stmt->execute();
+    $user = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    return $user;
+    }
+    public function studentGetPasswordById($id)
+    {
+    $sql  = "SELECT password FROM user WHERE id = ?";
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("s", $id);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    $stmt->close();
+    return $row ? $row["password"] : null;
+    }
+
+    public function studentUpdatePassword($id, $newPassword)
+    {
+    $hash = password_hash($newPassword, PASSWORD_DEFAULT);
+    $sql  = "UPDATE user SET password = ? WHERE id = ?";
+    $stmt = $this->conn->prepare($sql);
+    $stmt->bind_param("ss", $hash, $id);
+    $ok = $stmt->execute();
+    $stmt->close();
+    return $ok;
+    }
+
 }
 ?>

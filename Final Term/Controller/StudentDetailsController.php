@@ -18,7 +18,7 @@ if(!isset($_SESSION["loged_in"]) || !$_SESSION["loged_in"] || !isset($_SESSION["
 }
 
 $db   = new Database();
-$user = $db->getUserById((int)$_SESSION["user_id"]);
+$user = $db->studentGetUserById((int)$_SESSION["user_id"]);
 
 if(!$user)
 {

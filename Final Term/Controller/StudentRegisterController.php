@@ -26,7 +26,7 @@ $GenderFemaleChecked = "";
 $GenderMaleChecked = "";
 $GenderOtherChecked = "";
 
-function validateFullName($fullname)
+function studentValidateFullName($fullname)
 {
     if($fullname == "")
         {
@@ -34,7 +34,7 @@ function validateFullName($fullname)
         }
     return "";
 }
-function validateEmail($email)
+function studentValidateEmail($email)
 {
     if($email == "")
         {
@@ -46,7 +46,7 @@ function validateEmail($email)
         }
     return "";
 }
-function validateStudentID($studentid)
+function studentValidateStudentID($studentid)
 {
     if($studentid == "")
         {
@@ -54,7 +54,7 @@ function validateStudentID($studentid)
         }
     return "";
 }
-function validateDepartment($department)
+function studentValidateDepartment($department)
 {
     if($department == "")
         {
@@ -63,7 +63,7 @@ function validateDepartment($department)
     return "";
 
 }
-function validatePhone($phone)
+function studentValidatePhone($phone)
 {
     $pattern = '/^(?:\+?88)?01[3-9]\d{8}$/';
     if($phone == "")
@@ -76,7 +76,7 @@ function validatePhone($phone)
         }
     return "";
 }
-function validateLocation($location)
+function studentValidateLocation($location)
 {
     if($location == "")
         {
@@ -84,7 +84,7 @@ function validateLocation($location)
         }
     return "";
 }
-function validateUsername($username)
+function studentValidateUsername($username)
 {
     if($username == "")
         {
@@ -96,7 +96,7 @@ function validateUsername($username)
         }
     return "";
 }
-function validatePassword($password)
+function studentValidatePassword($password)
 {
     if($password == "")
         {
@@ -113,7 +113,7 @@ function validatePassword($password)
         }
     return "";
 }
-function validateConfirmPassword($password, $confirm_password)
+function studentValidateConfirmPassword($password, $confirm_password)
 {
     if($confirm_password == "")
         {
@@ -126,7 +126,7 @@ function validateConfirmPassword($password, $confirm_password)
     return "";
 }
 
-function validateGender($Gender)
+function studentValidateGender($Gender)
 {
     if (empty($Gender)) {
         return "Gender Is Required";
@@ -141,11 +141,11 @@ function validateGender($Gender)
 if(isset($_POST["checkUser"]))
     {
         $username = trim($_POST["username"] ?? "");
-        $usernameerror = validateUserName($username);
+        $usernameerror = studentValidateUsername($username);
         if($usernameerror=="")
             {
                 $db = new Database();
-                if($db->userExist($username, "")) 
+                if($db->studentUserExist($username, ""))
                     {
                         $usernameerror = "User Name Already Exist";
                     }
@@ -167,29 +167,29 @@ if($_SERVER["REQUEST_METHOD"] == "POST")
     $confirm_password = $_POST["confirm_password"] ?? "";
     $Gender = trim($_POST["Gender"] ?? "");
 
-    $fullnameerror = validateFullName($fullname);
-    $emailerror = validateEmail($email);
-    $studentiderror = validateStudentID($studentid);
-    $departmenterror = validateDepartment($department);
-    $phoneerror = validatePhone($phone);
-    $locationerror = validateLocation($location);
-    $usernameerror = validateUsername($username);
-    $passworderror = validatePassword($password);
-    $confirm_passworderror = validateConfirmPassword($password, $confirm_password);
-    $GenderError = validateGender($Gender);
+    $fullnameerror = studentValidateFullName($fullname);
+    $emailerror = studentValidateEmail($email);
+    $studentiderror = studentValidateStudentID($studentid);
+    $departmenterror = studentValidateDepartment($department);
+    $phoneerror = studentValidatePhone($phone);
+    $locationerror = studentValidateLocation($location);
+    $usernameerror = studentValidateUsername($username);
+    $passworderror = studentValidatePassword($password);
+    $confirm_passworderror = studentValidateConfirmPassword($password, $confirm_password);
+    $GenderError = studentValidateGender($Gender);
 
     if($fullnameerror == "" && $emailerror == "" && $studentiderror == "" && $departmenterror == "" && $phoneerror == "" && $locationerror == "" && $usernameerror == "" && $passworderror == "" && $confirm_passworderror == "" && $GenderError == "")
     {
         $db = new Database();
-        if($db->userExist($username, ""))
+        if($db->studentUserExist($username, ""))
         {
             $usernameerror = "User Name Already Exist";
         }
-        else if($db->userExist("", $email))
+        else if($db->studentUserExist("", $email))
         {
             $emailerror = "Email Already Exist";
         }
-        else if($db->createUser($fullname, $email, $studentid, $department, $phone, $location, $username, $password, $Gender))
+        else if($db->studentCreateUser($fullname, $email, $studentid, $department, $phone, $location, $username, $password, $Gender))
         {
             header("Location: StudentLogin.php");
             exit();

@@ -16,7 +16,7 @@ $newPasswordError = "";
 $confirmError     = "";
 $Message          = "";
 
-function validateNewPassword($password)
+function studentValidateNewPassword($password)
 {
     if($password == "")
         return "New Password Is Required";
@@ -36,7 +36,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST")
     if($oldPassword == "")
         $oldPasswordError = "Current Password Is Required";
 
-    $newPasswordError = validateNewPassword($newPassword);
+    $newPasswordError = studentValidateNewPassword($newPassword);
 
     if($confirmPassword == "")
         $confirmError = "Confirm Password Is Required";
@@ -46,7 +46,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST")
     if($oldPasswordError == "" && $newPasswordError == "" && $confirmError == "")
     {
         $db   = new Database();
-        $hash = $db->getPasswordById((int)$_SESSION["user_id"]);
+        $hash = $db->studentGetPasswordById((int)$_SESSION["user_id"]);
 
         if(!$hash || !password_verify($oldPassword, $hash))
         {
@@ -56,7 +56,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST")
         {
             $newPasswordError = "New Password must be different from the current one";
         }
-        else if($db->updatePassword((int)$_SESSION["user_id"], $newPassword))
+        else if($db->studentUpdatePassword((int)$_SESSION["user_id"], $newPassword))
         {
             session_regenerate_id(true);
             header("Location: StudentDetails.php?changed=1");

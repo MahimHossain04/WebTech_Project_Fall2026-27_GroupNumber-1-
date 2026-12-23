@@ -12,13 +12,13 @@ if(isset($_COOKIE["remember_user"]))
         $username = $_COOKIE["remember_user"];
         $Remember = true;
     }
-function validateUsername($username) {
+function studentValidateUsername($username) {
     if ($username == "") {
         return "Username is required.";
     }
     return "";
 }
-function validatePassword($password) {
+function studentValidatePassword($password) {
     if ($password == "") {
         return "Password is required.";
     }
@@ -30,12 +30,12 @@ if($_SERVER["REQUEST_METHOD"] == "POST") {
     $password = $_POST["password"] ?? "";
     $Remember = isset($_POST["remember"]);
 
-    $usernameerror = validateUsername($username);
-    $passworderror = validatePassword($password);
+    $usernameerror = studentValidateUsername($username);
+    $passworderror = studentValidatePassword($password);
     if($usernameerror == "" && $passworderror == "") 
         {
             $db = new Database();
-            $User = $db->loginUser($username, $password);
+            $User = $db->studentLoginUser($username, $password);
                 
             if($User)
                 {
