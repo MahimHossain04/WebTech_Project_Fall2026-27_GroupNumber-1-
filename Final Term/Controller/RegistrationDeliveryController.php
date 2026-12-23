@@ -192,7 +192,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
             $FormData["identity_number"],
             $Password
         )) {
-            $RegistrationMessage = "Registration successful. Your account is waiting for admin approval.";
+            $RegistrationMessage = "Registration successful. You can now log in with your email and password.";
             $RegistrationSuccess = true;
             foreach ($FormData as $FieldName => $FieldValue) {
                 $FormData[$FieldName] = "";

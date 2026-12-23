@@ -18,7 +18,7 @@ $RecentRequests = $db->getRecentSupportRequests();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Support Dashboard | PabeKothay</title>
-    <link rel="stylesheet" href="../Design/style.css">
+    <link rel="stylesheet" href="../Design/style_rikti.css">
 </head>
 <body class="dashboardPage">
     <header class="topBar">

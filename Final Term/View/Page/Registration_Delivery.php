@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delivery Man Registration | PabeKothay</title>
-    <link rel="stylesheet" href="../Design/style.css">
+    <link rel="stylesheet" href="../Design/style_rikti.css">
 </head>
 <body class="page">
     <div class="container">
@@ -19,11 +19,11 @@
 
         <div class="intro">
             <h1>Delivery Man Registration</h1>
-            <p>Create your delivery account. Admin approval is required before you can sign in.</p>
+            <p>Create your delivery account and sign in right away.</p>
         </div>
 
         <div class="form-box">
-            <h2>Delivery Staff Access Request</h2>
+            <h2>Create Delivery Account</h2>
 
             <?php if ($RegistrationMessage != ""): ?>
                 <p class="error" role="status" style="flex: 1 1 100%; color: <?= $RegistrationSuccess ? '#08775e' : '#b42318' ?>;">

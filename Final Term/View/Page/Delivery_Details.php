@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delivery Details | PabeKothay</title>
-    <link rel="stylesheet" href="../Design/style.css">
+    <link rel="stylesheet" href="../Design/style_rikti.css">
 </head>
 <body class="dashboard">
     <header class="header">
@@ -30,7 +30,7 @@
         </div>
 
         <?php if ($DeliveryMessage != ""): ?>
-            <p class="error" role="status" style="<?= $DeliveryMessageSuccess ? 'color: #08775e;' : '' ?>"><?= htmlspecialchars($DeliveryMessage, ENT_QUOTES, "UTF-8") ?></p>
+            <p class="error" role="status" style="<?= $DeliveryMessageSuccess ? 'color: #08775e;' : '' ?>"><?= htmlspecialchars($DeliveryMessage) ?></p>
         <?php endif; ?>
 
         <?php if ($Delivery !== false): ?>
@@ -44,27 +44,27 @@
                     </div>
                     <div class="detail">
                         <p>Product Name</p>
-                        <h3><?= htmlspecialchars($Delivery["product_name"], ENT_QUOTES, "UTF-8") ?></h3>
+                        <h3><?= htmlspecialchars($Delivery["product_name"]) ?></h3>
                     </div>
                     <div class="detail">
                         <p>Customer Name</p>
-                        <h3><?= htmlspecialchars($Delivery["customer_name"], ENT_QUOTES, "UTF-8") ?></h3>
+                        <h3><?= htmlspecialchars($Delivery["customer_name"]) ?></h3>
                     </div>
                     <div class="detail">
                         <p>Contact Number</p>
-                        <h3><?= htmlspecialchars($Delivery["customer_phone"], ENT_QUOTES, "UTF-8") ?></h3>
+                        <h3><?= htmlspecialchars($Delivery["customer_phone"]) ?></h3>
                     </div>
                     <div class="detail">
                         <p>Pickup Location</p>
-                        <h3><?= htmlspecialchars($Delivery["pickup_location"], ENT_QUOTES, "UTF-8") ?></h3>
+                        <h3><?= htmlspecialchars($Delivery["pickup_location"]) ?></h3>
                     </div>
                     <div class="detail">
                         <p>Delivery Location</p>
-                        <h3><?= htmlspecialchars($Delivery["delivery_location"], ENT_QUOTES, "UTF-8") ?></h3>
+                        <h3><?= htmlspecialchars($Delivery["delivery_location"]) ?></h3>
                     </div>
                     <div class="detail">
                         <p>Assigned Date</p>
-                        <h3><?= htmlspecialchars($Delivery["assigned_date"], ENT_QUOTES, "UTF-8") ?></h3>
+                        <h3><?= htmlspecialchars($Delivery["assigned_date"]) ?></h3>
                     </div>
                 </div>
             </div>
@@ -74,11 +74,11 @@
 
                 <div class="current">
                     <p>Current Status</p>
-                    <h3 id="current-status"><?= htmlspecialchars(ucwords(str_replace("_", " ", $Delivery["status"])), ENT_QUOTES, "UTF-8") ?></h3>
+                    <h3 id="current-status"><?= htmlspecialchars(ucwords(str_replace("_", " ", $Delivery["status"]))) ?></h3>
                 </div>
 
                 <form action="Delivery_Details.php?id=<?= (int) $Delivery["id"] ?>" method="post">
-                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, "UTF-8") ?>">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken) ?>">
                     <div class="choice">
                         <label for="new-status">Choose New Status</label>
                         <select id="new-status" name="new_status">
@@ -110,9 +110,9 @@
                         <tbody>
                             <?php foreach ($DeliveryHistory as $History): ?>
                                 <tr>
-                                    <td><?= htmlspecialchars(ucwords(str_replace("_", " ", $History["previous_status"] ?? "Assigned")), ENT_QUOTES, "UTF-8") ?></td>
-                                    <td><?= htmlspecialchars(ucwords(str_replace("_", " ", $History["new_status"])), ENT_QUOTES, "UTF-8") ?></td>
-                                    <td><?= htmlspecialchars($History["updated_at"], ENT_QUOTES, "UTF-8") ?></td>
+                                    <td><?= htmlspecialchars(ucwords(str_replace("_", " ", $History["previous_status"] ?? "Assigned"))) ?></td>
+                                    <td><?= htmlspecialchars(ucwords(str_replace("_", " ", $History["new_status"]))) ?></td>
+                                    <td><?= htmlspecialchars($History["updated_at"]) ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -126,11 +126,11 @@
                 <div class="details">
                     <div class="detail">
                         <p>Payment Method</p>
-                        <h3><?= htmlspecialchars($Delivery["payment_method"], ENT_QUOTES, "UTF-8") ?></h3>
+                        <h3><?= htmlspecialchars($Delivery["payment_method"]) ?></h3>
                     </div>
                     <div class="detail">
                         <p>Delivery Fee</p>
-                        <h3>&#2547;<?= htmlspecialchars(number_format((float) $Delivery["delivery_fee"], 2), ENT_QUOTES, "UTF-8") ?></h3>
+                        <h3>&#2547;<?= htmlspecialchars(number_format((float) $Delivery["delivery_fee"], 2)) ?></h3>
                     </div>
                 </div>
             </div>

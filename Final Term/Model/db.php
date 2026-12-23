@@ -594,5 +594,196 @@ class Database
     return $ok;
     }
 
+    //Rikti
+    public function deliveryEmailExists($email)
+    {
+        $sql = "SELECT id FROM delivery_man WHERE email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $stmt->store_result();
+        $exists = $stmt->num_rows > 0;
+        $stmt->close();
+
+        return $exists;
+    }
+
+    public function registerDeliveryMan($fullName, $dateOfBirth, $gender, $email, $phone, $address, $deliveryArea, $vehicleType, $nationalId, $password)
+    {
+        $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+        $status = "approved";
+
+        $sql = "INSERT INTO delivery_man (full_name, date_of_birth, gender, email, phone, present_address, preferred_delivery_area, vehicle_type, national_id, password, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("sssssssssss", $fullName, $dateOfBirth, $gender, $email, $phone, $address, $deliveryArea, $vehicleType, $nationalId, $passwordHash, $status);
+        $success = $stmt->execute();
+        $stmt->close();
+
+        return $success;
+    }
+
+    public function loginDeliveryMan($email, $password)
+    {
+        $sql = "SELECT id, full_name, password, status FROM delivery_man WHERE email = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+        $deliveryMan = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        if ($deliveryMan && password_verify($password, $deliveryMan["password"])) {
+            return $deliveryMan;
+        }
+
+        return false;
+    }
+
+    public function getDeliveryDashboardStats($deliveryManId)
+    {
+        $sql = "SELECT COUNT(*) AS total_assigned, SUM(CASE WHEN status = 'pending_pickup' THEN 1 ELSE 0 END) AS pending_pickups, SUM(CASE WHEN status = 'delivered' THEN 1 ELSE 0 END) AS completed_deliveries, COALESCE(SUM(CASE WHEN status = 'delivered' THEN delivery_fee ELSE 0 END), 0) AS total_earnings FROM deliveries WHERE delivery_man_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param("i", $deliveryManId);
+        if (!$stmt->execute()) {
+            $stmt->close();
+            return false;
+        }
+
+        $stats = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        return $stats;
+    }
+
+    public function getDeliveryManDeliveries($deliveryManId, $deliveryId = null)
+    {
+        if ($deliveryId === null) {
+            $sql = "SELECT id, product_name, pickup_location, delivery_location, assigned_date, status FROM deliveries WHERE delivery_man_id = ? ORDER BY assigned_date DESC, id DESC";
+        } else {
+            $sql = "SELECT id, product_name, pickup_location, delivery_location, assigned_date, status FROM deliveries WHERE delivery_man_id = ? AND id = ? ORDER BY assigned_date DESC, id DESC";
+        }
+
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
+
+        if ($deliveryId === null) {
+            $stmt->bind_param("i", $deliveryManId);
+        } else {
+            $stmt->bind_param("ii", $deliveryManId, $deliveryId);
+        }
+        if (!$stmt->execute()) {
+            $stmt->close();
+            return false;
+        }
+
+        $deliveries = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+
+        return $deliveries;
+    }
+
+    public function getDeliveryDetails($deliveryId, $deliveryManId)
+    {
+        $sql = "SELECT id, customer_name, customer_phone, product_name, pickup_location, delivery_location, assigned_date, status, payment_method, delivery_fee FROM deliveries WHERE id = ? AND delivery_man_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param("ii", $deliveryId, $deliveryManId);
+        if (!$stmt->execute()) {
+            $stmt->close();
+            return false;
+        }
+
+        $delivery = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+
+        return $delivery ? $delivery : false;
+    }
+
+    public function getDeliveryStatusHistory($deliveryId, $deliveryManId)
+    {
+        $sql = "SELECT previous_status, new_status, updated_at FROM delivery_status_history WHERE delivery_id = ? AND delivery_man_id = ? ORDER BY updated_at DESC, id DESC";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param("ii", $deliveryId, $deliveryManId);
+        if (!$stmt->execute()) {
+            $stmt->close();
+            return false;
+        }
+
+        $history = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+        $stmt->close();
+
+        return $history;
+    }
+    public function updateDeliveryStatus($deliveryId, $deliveryManId, $newStatus)
+    {
+        $this->conn->begin_transaction();
+
+        $sql = "SELECT status FROM deliveries WHERE id = ? AND delivery_man_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            $this->conn->rollback();
+            return false;
+        }
+
+        $stmt->bind_param("ii", $deliveryId, $deliveryManId);
+        if (!$stmt->execute()) {
+            $stmt->close();
+            $this->conn->rollback();
+            return false;
+        }
+
+        $delivery = $stmt->get_result()->fetch_assoc();
+        $stmt->close();
+        if (!$delivery || $delivery["status"] == $newStatus) {
+            $this->conn->rollback();
+            return false;
+        }
+        $previousStatus = $delivery["status"];
+
+        $sql = "UPDATE deliveries SET status = ? WHERE id = ? AND delivery_man_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            $this->conn->rollback();
+            return false;
+        }
+
+        $stmt->bind_param("sii", $newStatus, $deliveryId, $deliveryManId);
+        $success = $stmt->execute();
+        $stmt->close();
+        if (!$success) {
+            $this->conn->rollback();
+            return false;
+        }
+
+        $sql = "INSERT INTO delivery_status_history (delivery_id, delivery_man_id, previous_status, new_status) VALUES (?, ?, ?, ?)";
+        $stmt = $this->conn->prepare($sql);
+        if (!$stmt) {
+            $this->conn->rollback();
+            return false;
+        }
+
+        $stmt->bind_param("iiss", $deliveryId, $deliveryManId, $previousStatus, $newStatus);
+        $success = $stmt->execute();
+        $stmt->close();
+        if (!$success) {
+            $this->conn->rollback();
+            return false;
+        }
+
+        return $this->conn->commit();
+    }
+
 }
 ?>

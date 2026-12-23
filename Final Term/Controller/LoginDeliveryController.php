@@ -50,11 +50,7 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
 
         if (!$DeliveryMan) {
             $LoginMessage = "Email address or password is incorrect.";
-        } elseif ($DeliveryMan["status"] == "pending") {
-            $LoginMessage = "Your registration is waiting for admin approval.";
-        } elseif ($DeliveryMan["status"] == "rejected") {
-            $LoginMessage = "Your registration was rejected. Please contact the administrator.";
-        } elseif ($DeliveryMan["status"] == "approved") {
+        } else {
             session_regenerate_id(true);
             $_SESSION["delivery_man_logged_in"] = true;
             $_SESSION["delivery_man_id"] = $DeliveryMan["id"];
@@ -76,8 +72,8 @@ if (($_SERVER["REQUEST_METHOD"] ?? "") == "POST") {
                 $CookieOptions["expires"] = time() - 86400 * 3;
                 setcookie("remember_delivery_email", "", $CookieOptions);
             }
-        } else {
-            $LoginMessage = "Your account cannot log in at this time.";
+            header("Location: Dashboard_Delivery.php");
+            exit;
         }
     }
 }
