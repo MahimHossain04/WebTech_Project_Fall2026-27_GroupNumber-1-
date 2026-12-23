@@ -1,69 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Posts & Profile - PabeKothay</title>
-    <link rel="stylesheet" href="../design/student1.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PabeKothay - My Posts & Profile</title>
+  <link rel="stylesheet" href="../Design/studentlisten.css" />
 </head>
 <body>
-
-    <header>
-        <div>
-            <img src="../image/pabekothay logo 1.jpeg" alt="PabeKothay Logo">
-            <strong>PabeKothay</strong>
-        </div>
-        <span><a href="StudentDetails.php" id="sp1">Student Portal</a></span>
-    </header>
-
-    <div>
-        <nav>
-            <ul>
-                <li><a href="Marketplace.php">Marketplace & Item Details</a></li>
-                <li><a href="MyRequests.php">Cart, Buy/Exchange</a></li>
-                <li><a href="MyListings.php" class="active">My Posts & Profile</a></li>
-            </ul>
-        </nav>
-
-        <main>
-            <h1>My Posts, Create Post & Profile</h1>
-            <p>Create, edit and delete listings; upload photos; set exchange preference; update profile and password.</p>
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>My Listing</th>
-                        <th>Price</th>
-                        <th>Status</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Lab Kit</td>
-                        <td>2000TK</td>
-                        <td>Active</td>
-                        <td><a href="#">Edit</a></td>
-                    </tr>
-                    <tr>
-                        <td>Engineering Book</td>
-                        <td>300TK</td>
-                        <td>Active</td>
-                        <td><a href="#">Delete</a></td>
-                    </tr>
-                    <tr>
-                        <td>Calculator</td>
-                        <td>1200TK</td>
-                        <td>Under Review</td>
-                        <td><a href="#">Edit</a></td>
-                    </tr>
-                </tbody>
-            </table>
-        </main>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-logo">P</span>
+      <span>PabeKothay</span>
     </div>
-    <footer>
-        <p>&copy; 2026 PabeKothay. All rights reserved.</p>
-    </footer>
+    <div class="portal-label">Student Portal</div>
+  </header>
+  <div class="layout">
 
+    <aside class="sidebar">
+      <a href="Marketplace.php" class="nav-item">Marketplace & Item Details</a>
+      <a href="MyRequests.php" class="nav-item">Cart, Buy/Exchange</a>
+      <a href="MyListings.php" class="nav-item active">My Posts & Profile</a>
+    </aside>
+    <main class="content">
+      <h1>My Posts, Create Post & Profile</h1>
+      <form id="listingForm" class="form-card" onsubmit="addRow(); return false;">
+        <input type="text"   id="title"  placeholder="Listing Name (e.g., Physics Notes)" />
+        <input type="number" id="price"  placeholder="Price in TK" min="0" />
+        <select id="status">
+          <option value="Active">Active</option>
+          <option value="Under Review">Under Review</option>
+          <option value="Sold">Sold</option>
+        </select>
+        <button type="submit" class="add-btn">Add Listing</button>
+      </form>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>My Listing</th>
+              <th>Price</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+  </div>
+  <footer class="footer">
+    &copy; 2026 PabeKothay. All rights reserved.
+  </footer>
+
+  <script src="../JS/student-validation.js"> </script>
 </body>
 </html>
