@@ -33,15 +33,18 @@ if($_SERVER["REQUEST_METHOD"] === "POST")
     $newPassword     = $_POST["new_password"]     ?? "";
     $confirmPassword = $_POST["confirm_password"] ?? "";
 
-    if($oldPassword == "")
+    if($oldPassword == ""){
         $oldPasswordError = "Current Password Is Required";
+    }
 
     $newPasswordError = studentValidateNewPassword($newPassword);
 
-    if($confirmPassword == "")
+    if($confirmPassword == ""){
         $confirmError = "Confirm Password Is Required";
-    else if($newPassword !== $confirmPassword)
+    }   
+    else if($newPassword !== $confirmPassword){
         $confirmError = "Passwords do not match";
+    }
 
     if($oldPasswordError == "" && $newPasswordError == "" && $confirmError == "")
     {
@@ -59,7 +62,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST")
         else if($db->studentUpdatePassword((int)$_SESSION["user_id"], $newPassword))
         {
             session_regenerate_id(true);
-            header("Location: StudentDetails.php?changed=1");
+            header("Location: StudentDetails.php");
             exit();
         }
         else
